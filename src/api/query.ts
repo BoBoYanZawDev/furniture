@@ -32,7 +32,7 @@ export const postsQuery = (q?: string) => ({
   keepPreviousData: true,
 });
 
-const fetchInfinitePosts = async ({ pageParam = null })  => {
+const fetchInfinitePosts = async ({ pageParam = null }) => {
   const query = pageParam ? `?limit=6&cursor=${pageParam}` : "?limit=6";
   const response = await api.get(`user/posts/infinite${query}`);
   return response.data;
@@ -97,6 +97,22 @@ export const infiniteProductsQuery = (
     fetchInfiniteProducts({ pageParam, categories, types }),
   initialPageParam: null, //start with no parm
   getNextPageParam: (lastPage: any) => lastPage.nextCursor ?? undefined,
-  placeHolderData : keepPreviousData
+  placeHolderData: keepPreviousData,
   // getPreviousPageParam: (firstPage ,pages) => firstPage.prevCursor  ??  undefined
+});
+
+const fetchOneProduct = async (id :number) => {
+   const response = await api.get(`/user/products/${id}`);
+  if (!response) {
+    throw new Response("", {
+      status: 404,
+      statusText: "Not Found",
+    });
+  }
+  return response.data;
+};
+
+export const oneProductQuery = (id: number) => ({
+  queryKey: ["products", "detail", id],
+  queryFn: () => fetchOneProduct(id),
 });

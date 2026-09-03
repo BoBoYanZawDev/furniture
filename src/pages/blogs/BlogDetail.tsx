@@ -14,7 +14,7 @@ function BlogDetail() {
   // const post = posts.find((post) => post.id == postId);
 
   const { data: postData } = useSuspenseQuery(onePostQuery(Number(postId)));
-  const { data: postsData } = useSuspenseQuery(postsQuery("?limit=6"));
+  const { data: postsData } = useSuspenseQuery(postsQuery("?limit=6&notContainPost=" + postId));
   const post : Post = postData.post;
   const posts = postsData.posts;
   return (

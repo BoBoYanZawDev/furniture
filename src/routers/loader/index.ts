@@ -4,6 +4,7 @@ import {
   infinitePostsQuery,
   infiniteProductsQuery,
   onePostQuery,
+  oneProductQuery,
   postsQuery,
   productsQuery,
   queryClient,
@@ -82,8 +83,18 @@ export const postLoader = async ({ params }: LoaderFunctionArgs) => {
   return { postId };
 };
 
-export const productLoader = async() => {
-    await queryClient.ensureQueryData(categoryTypeQuery());
-    await queryClient.prefetchInfiniteQuery(infiniteProductsQuery());
-    return null;
-}
+export const productInfiniteLoader = async () => {
+  await queryClient.ensureQueryData(categoryTypeQuery());
+  await queryClient.prefetchInfiniteQuery(infiniteProductsQuery());
+  return null;
+};
+
+export const productLoader = async ({ params }: LoaderFunctionArgs) => {
+  const productId = params.productId ? Number(params.productId) : null;
+  if (!productId) {
+    throw new Error("No Product ID provided!");
+  }
+  await queryClient.ensureQueryData(productsQuery("?limit=4"));
+  await queryClient.ensureQueryData(oneProductQuery(productId));
+  return { productId };
+};

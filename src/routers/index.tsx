@@ -11,6 +11,7 @@ import {
   loginLoader,
   otpLoader,
   postLoader,
+  productInfiniteLoader,
   productLoader,
 } from "./loader";
 import {
@@ -51,8 +52,8 @@ const router = createBrowserRouter([
           },
           {
             path: ":postId",
-            ...lazyRoute(() => import("@/pages/blogs/BlogDetail"),{
-              loader: postLoader
+            ...lazyRoute(() => import("@/pages/blogs/BlogDetail"), {
+              loader: postLoader,
             }),
           },
         ],
@@ -64,13 +65,15 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            ...lazyRoute(() => import("@/pages/products/Product"),{
-              loader : productLoader
+            ...lazyRoute(() => import("@/pages/products/Product"), {
+              loader: productInfiniteLoader,
             }),
           },
           {
             path: ":productId",
-            ...lazyRoute(() => import("@/pages/products/ProductDetail")),
+            ...lazyRoute(() => import("@/pages/products/ProductDetail"), {
+              loader: productLoader,
+            }),
           },
         ],
       },

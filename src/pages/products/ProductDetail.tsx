@@ -1,8 +1,8 @@
 import ProductCard from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/button";
-import { products } from "@/data/products";
+// import { products } from "@/data/products";
 import React from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLoaderData } from "react-router";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Icons } from "@/components/icons";
 import Autoplay from "embla-carousel-autoplay";
@@ -22,13 +22,19 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { oneProductQuery, productsQuery } from "@/api/query";
+import type { Product } from "@/types";
+import { getImageUrl } from "@/lib/imageUrl";
 
 function ProductDetail() {
-  const { productId } = useParams();
-  const product = products.find((product) => product.id == productId);
-  const moreProduct = products
-    .filter((product) => product.id !== productId)
-    .slice(0, 4);
+  const { productId } = useLoaderData();
+  // const post = posts.find((post) => post.id == postId);
+
+  const { data: productData } = useSuspenseQuery(oneProductQuery(Number(productId)));
+  const { data: productsData } = useSuspenseQuery(productsQuery("?limit=4&notContainProduct=" + productId));
+  const product : Product = productData.product;
+  const moreProduct = productsData.products;
 
   const plugin = React.useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true }),
@@ -44,10 +50,10 @@ function ProductDetail() {
         <Carousel plugins={[plugin.current]} className="w-full md:w-1/2">
           <CarouselContent>
             {product?.images.map((image) => (
-              <CarouselItem key={image}>
+              <CarouselItem key={image.id}>
                 <div className="p-1">
                   <img
-                    src={image}
+                    src={getImageUrl(image.path)}
                     alt={product.name}
                     className="size-full rounded-md object-cover"
                   />
