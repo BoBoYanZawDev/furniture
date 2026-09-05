@@ -13,6 +13,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import type { Category } from "@/types";
+import { useEffect } from "react";
 // import { data } from "react-router";
 
 interface FilterProps {
@@ -25,6 +26,7 @@ interface ProductFilterProps {
   selectedCategory: string[];
   selectedType: string[];
   handleFilterChange: (categories: string[], types: string[]) => void;
+  onClear: () => void;
 }
 
 const FormSchema = z.object({
@@ -37,6 +39,7 @@ export default function ProductFilter({
   handleFilterChange,
   selectedCategory,
   selectedType,
+  onClear,
 }: ProductFilterProps) {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
@@ -46,9 +49,16 @@ export default function ProductFilter({
     },
   });
 
+  useEffect(() => {
+    form.reset({
+      categories: selectedCategory,
+      types: selectedType,
+    });
+  }, [form, selectedCategory, selectedType]);
+
   const onSubmit = (data: z.infer<typeof FormSchema>) =>
     handleFilterChange(data.categories, data.types);
-    // console.log("Submit data ... " + data);
+  // console.log("Submit data ... " + data);
 
   return (
     <Form {...form}>
@@ -149,10 +159,14 @@ export default function ProductFilter({
             </FormItem>
           )}
         />
-
-        <Button type="submit" variant="outline">
-          Filter
-        </Button>
+        <div className="space-x-1">
+          <Button type="submit" variant="outline">
+            Filter
+          </Button>
+          <Button type="button" variant="outline" onClick={onClear}>
+            Clear
+          </Button>
+        </div>
       </form>
     </Form>
   );

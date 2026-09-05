@@ -15,15 +15,17 @@ import { useSearchParams } from "react-router";
 import { parseIds } from "@/lib/utils";
 import ProductList from "@/components/products/ProductList";
 import { useEffect, useMemo } from "react";
+import { useProductFilterStore } from "@/store/productFilterStore";
 
 function Product() {
   const { data: masterData } = useSuspenseQuery(categoryTypeQuery());
   const [searchParams, setSearchParams] = useSearchParams();
   const rawCategory = searchParams.get("category");
   const rawType = searchParams.get("type");
+  const  { category: filterCat, type: fiilterType , setFilters , clearFilters} = useProductFilterStore();
 
-  const selectedCategory = parseIds(rawCategory);
-  const selectedType = parseIds(rawType);
+  const selectedCategory = rawCategory ? parseIds(rawCategory) : filterCat;
+  const selectedType = rawType ? parseIds(rawType) : fiilterType;
   const cat = selectedCategory.length > 0 ? selectedCategory.join(",") : null;
   const type = selectedType.length > 0 ? selectedType.join(",") : null;
 
@@ -49,6 +51,9 @@ function Product() {
   const handleFilterChange = useMemo(
     () =>
       debounce((categories: string[], types: string[]) => {
+
+        setFilters(categories, types);
+
         const newParams = new URLSearchParams();
 
         if (categories.length > 0) {
@@ -61,18 +66,23 @@ function Product() {
 
         setSearchParams(newParams);
 
-        queryClient.cancelQueries({
-          queryKey: ["products", "infinite"],
-        });
+        // queryClient.cancelQueries({
+        //   queryKey: ["products", "infinite"],
+        // });
 
-        queryClient.removeQueries({
-          queryKey: ["products", "infinite"],
-        });
+        // queryClient.removeQueries({
+        //   queryKey: ["products", "infinite"],
+        // });
 
-        refetch();
+        // refetch();
       }, 500),
     [setSearchParams, queryClient, refetch],
   );
+
+  const resetFilter = () => {
+    clearFilters();
+    setSearchParams(new URLSearchParams());
+  };
 
   useEffect(() => {
     return () => {
@@ -97,6 +107,7 @@ function Product() {
             selectedCategory={selectedCategory}
             selectedType={selectedType}
             handleFilterChange={handleFilterChange}
+            onClear={resetFilter}
           />
         </section>
         <section className="w-full lg:w-4/5">
