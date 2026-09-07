@@ -66,15 +66,15 @@ function Product() {
 
         setSearchParams(newParams);
 
-        // queryClient.cancelQueries({
-        //   queryKey: ["products", "infinite"],
-        // });
+        queryClient.cancelQueries({
+          queryKey: ["products", "infinite"],
+        });
 
-        // queryClient.removeQueries({
-        //   queryKey: ["products", "infinite"],
-        // });
+        queryClient.removeQueries({
+          queryKey: ["products", "infinite"],
+        });
 
-        // refetch();
+        refetch();
       }, 500),
     [setSearchParams, queryClient, refetch],
   );

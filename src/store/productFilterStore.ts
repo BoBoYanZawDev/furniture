@@ -17,35 +17,33 @@ const productFilterInitialState: ProductFilterState = {
   type: [],
 };
 
-// export const useProductFilterStore = create<ProductFilterState & ProductFilterActions>(
-//   (set) => ({
-//     ...productFilterInitialState,
-//     setFilters: (category, type) =>
-//       set({
-//         category,
-//         type,
-//       }),
-//     clearFilters: () => set(productFilterInitialState),
-//   }),
-// );
+export const useProductFilterStore = create<ProductFilterState & ProductFilterActions>(
+  (set) => ({
+    ...productFilterInitialState,
+    setFilters: (category, type) =>
+      set({
+        category,
+        type,
+      }),
+    clearFilters: () => set(productFilterInitialState),
+  }),
+);
 
 // with session storage
-export const useProductFilterStore = create<
-  ProductFilterState & ProductFilterActions
->()(
-  persist(
-    immer((set) => ({
-      ...productFilterInitialState,
-      setFilters: (category, type) =>
-        set({
-          category,
-          type,
-        }),
-      clearFilters: () => set(productFilterInitialState),
-    })),
-    {
-      name: "product-filters",
-      storage: createJSONStorage(() => sessionStorage),
-    },
-  ),
-);
+// export const useProductFilterStore = create<ProductFilterState & ProductFilterActions>()(
+//   persist(
+//     immer((set) => ({
+//       ...productFilterInitialState,
+//       setFilters: (category, type) =>
+//         set({
+//           category,
+//           type,
+//         }),
+//       clearFilters: () => set(productFilterInitialState),
+//     })),
+//     {
+//       name: "product-filters",
+//       storage: createJSONStorage(() => sessionStorage),
+//     },
+//   ),
+// );

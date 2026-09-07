@@ -2,7 +2,7 @@ import ProductCard from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/button";
 // import { products } from "@/data/products";
 import React from "react";
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Icons } from "@/components/icons";
 import Autoplay from "embla-carousel-autoplay";
@@ -29,11 +29,16 @@ import { getImageUrl } from "@/lib/imageUrl";
 
 function ProductDetail() {
   const { productId } = useLoaderData();
+  const navigate = useNavigate();
   // const post = posts.find((post) => post.id == postId);
 
-  const { data: productData } = useSuspenseQuery(oneProductQuery(Number(productId)));
-  const { data: productsData } = useSuspenseQuery(productsQuery("?limit=4&notContainProduct=" + productId));
-  const product : Product = productData.product;
+  const { data: productData } = useSuspenseQuery(
+    oneProductQuery(Number(productId)),
+  );
+  const { data: productsData } = useSuspenseQuery(
+    productsQuery("?limit=4&notContainProduct=" + productId),
+  );
+  const product: Product = productData.product;
   const moreProduct = productsData.products;
 
   const plugin = React.useRef(
@@ -41,10 +46,11 @@ function ProductDetail() {
   );
   return (
     <div className="container mx-auto">
-      <Button asChild variant="outline" className="mt-8">
-        <Link to="/products">
+      <Button onClick={() => navigate(-1)} variant="outline" className="mt-8">
+        <Icons.arrowLeft /> All Products
+        {/* <Link to="/products">
           <Icons.arrowLeft /> All Products
-        </Link>
+        </Link> */}
       </Button>
       <section className="my-6 flex flex-col gap-8 md:flex-row md:gap-16">
         <Carousel plugins={[plugin.current]} className="w-full md:w-1/2">
@@ -83,7 +89,7 @@ function ProductDetail() {
               rating={Number(product?.rating)}
             />
           </div>
-          <AddToCartForm canBuy={product?.status === "active"} />
+          <AddToCartForm canBuy={product?.status === "ACTIVE"} />
           <Separator className="my-5" />
 
           <Accordion
@@ -109,7 +115,7 @@ function ProductDetail() {
 
         <ScrollArea className="pb-8">
           <div className="flex gap-4">
-            {moreProduct.map((product) => (
+            {moreProduct.map((product: Product) => (
               <ProductCard
                 product={product}
                 key={product.id}
