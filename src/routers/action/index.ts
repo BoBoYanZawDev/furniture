@@ -3,6 +3,7 @@ import { redirect } from "react-router";
 import type { ActionFunctionArgs } from "react-router";
 import { AxiosError } from "axios";
 import useAuthStore, { Status } from "@/store/authStore";
+import { queryClient } from "@/api/query";
 
 export const loginAction = async ({ request }: ActionFunctionArgs) => {
   const formData = await request.formData();
@@ -128,6 +129,33 @@ export const confirmAction = async ({ request }: ActionFunctionArgs) => {
       return err.response?.data || { error: "Registration Failed!" };
     }
     console.log("Sending OTP Error" + err);
+    throw err;
+  }
+};
+
+export const favouriteAction = async ({ request , params }: ActionFunctionArgs) => {
+  if(!params.productId){
+      throw new Error("Product ID is required for favourite action");
+  }
+  const formData = await request.formData();
+  const productId = Number(params.productId);
+  const data = { 
+    productId,
+    favourite : formData.get("favourite") === "true" 
+  }
+console.log(formData.get("favourite"))
+  try{
+    const response = await api.patch(`user/products/toggle-favourite`, data);
+    if (response.status !== 200) {
+      return { error: response?.data?.message || "Favourite Action Failed!" };
+    }
+    await queryClient.invalidateQueries({queryKey : ["products", "detail", productId]});
+    return response.data;
+  }catch(err){
+    if (err instanceof AxiosError) {
+      return err.response?.data || { error: "Favourite Action Failed!" };
+    }
+    console.log("Favourite Action Error" + err);
     throw err;
   }
 };

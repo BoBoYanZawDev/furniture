@@ -87,6 +87,7 @@ function ProductDetail() {
             <AddToFavourite
               productId={String(productId)}
               rating={Number(product?.rating)}
+              isFavourite={product?.isFavourite}
             />
           </div>
           <AddToCartForm canBuy={product?.status === "ACTIVE"} />

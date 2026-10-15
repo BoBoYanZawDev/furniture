@@ -14,9 +14,9 @@ export type MainNavItem = NavItemWithChildren;
 export type NavItemOrg = NavItem;
 
 type Image = {
-    id : number ;
-    path : string ;
-}
+  id: number;
+  path: string;
+};
 
 // for home screen
 export type Product = {
@@ -30,11 +30,12 @@ export type Product = {
   rating: number;
   inventory: number;
   status: string;
+  isFavourite?: boolean;
 };
 
 type author = {
-  fullName : string
-}
+  fullName: string;
+};
 
 export type Post = {
   id: string;
