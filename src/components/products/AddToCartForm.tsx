@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 const qtySchema = z.object({
   qty: z.number().min(0),
@@ -47,6 +48,9 @@ export default function AddToCartForm({ canBuy }: addToCartFormProps) {
             variant="outline"
             size="icon"
             type="button"
+            onClick={() =>
+              form.setValue("qty", Math.max(1, Number(form.getValues("qty")) - 1))
+            }
             className="size-8 shrink-0 rounded-l-lg rounded-r-none"
           >
             <Icons.minus className="size-3" aria-hidden="true" />
@@ -60,10 +64,11 @@ export default function AddToCartForm({ canBuy }: addToCartFormProps) {
                 <FormLabel className="sr-only">qty</FormLabel>
                 <FormControl>
                   <Input
+                    {...field}
                     type="number"
                     inputMode="numeric"
+                    onChange={(e) => field.onChange(e.target.valueAsNumber)}
                     min={0}
-                    {...field}
                     className="h-8 w-16 rounded-none border-x-0"
                   />
                 </FormControl>
@@ -75,6 +80,7 @@ export default function AddToCartForm({ canBuy }: addToCartFormProps) {
             variant="outline"
             size="icon"
             type="button"
+            onClick={() => form.setValue("qty", Number(form.getValues("qty")) + 1)}
             className="size-8 shrink-0 rounded-l-none rounded-r-lg"
           >
             <Icons.plus className="size-3" aria-hidden="true" />

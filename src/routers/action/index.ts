@@ -143,7 +143,6 @@ export const favouriteAction = async ({ request , params }: ActionFunctionArgs) 
     productId,
     favourite : formData.get("favourite") === "true" 
   }
-console.log(formData.get("favourite"))
   try{
     const response = await api.patch(`user/products/toggle-favourite`, data);
     if (response.status !== 200) {

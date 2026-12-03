@@ -16,7 +16,7 @@ import {
 } from "./loader";
 import {
   confirmAction,
-  favouriteAction,
+  // favouriteAction,
   loginAction,
   logoutAction,
   otpAction,
@@ -74,7 +74,7 @@ const router = createBrowserRouter([
             path: ":productId",
             ...lazyRoute(() => import("@/pages/products/ProductDetail"), {
               loader: productLoader,
-              action: favouriteAction,
+              // action: favouriteAction,
             }),
           },
         ],

@@ -17,6 +17,12 @@ function AddToFavourite({
   ...props
 }: FavouriteProp) {
   const fetcher = useFetcher({ key: `product:${productId}` });
+
+  let favourite = isFavourite ;
+  if(fetcher.formData){
+    favourite = fetcher.formData.get("favourite") === "true";
+  }
+
   return (
     <fetcher.Form method="post" >
       <div>
@@ -24,12 +30,12 @@ function AddToFavourite({
           variant="secondary"
           size="icon"
           name="favourite"
-          value={isFavourite ? "false" : "true"}
-          title={isFavourite ? "Remove from favourite" : "Add to favourite"}
+          value={favourite ? "false" : "true"}
+          title={favourite ? "Remove from favourite" : "Add to favourite"}
           className={cn("size-8 shrink-0 cursor-pointer", className)}
           {...props}
         >
-          {isFavourite ? (
+          {favourite ? (
             <Icons.heartFill className="size-4 text-red-500" />
           ) : (
             <Icons.heart className="size-4" />

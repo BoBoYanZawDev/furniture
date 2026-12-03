@@ -101,8 +101,8 @@ export const infiniteProductsQuery = (
   // getPreviousPageParam: (firstPage ,pages) => firstPage.prevCursor  ??  undefined
 });
 
-const fetchOneProduct = async (id :number) => {
-   const response = await api.get(`/user/products/${id}`);
+const fetchOneProduct = async (id: number) => {
+  const response = await api.get(`/user/products/${id}`);
   if (!response) {
     throw new Response("", {
       status: 404,
@@ -116,3 +116,17 @@ export const oneProductQuery = (id: number) => ({
   queryKey: ["products", "detail", id],
   queryFn: () => fetchOneProduct(id),
 });
+
+export const favouriteProduct = async (data: {
+  productId: number;
+  favourite: boolean;
+}) => {
+  const response = await api.patch(`user/products/toggle-favourite`, data);
+  if (!response) {
+    throw new Response("", {
+      status: 404,
+      statusText: "Not Found",
+    });
+  }
+  return response.data;
+};
